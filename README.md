@@ -1,3 +1,5 @@
+git add README.md
+git commit -m "Merge GitHub and local project"
 # DevStory Toolkit
 
 A React-first Storybook 10 addon that brings screen mapping, device previews, responsive inspection, accessibility checks, design signals and content auditing into one panel.
@@ -117,3 +119,5 @@ src/
 ## License
 
 MIT
+# devstory-toolkit
+The platform integrates with Storybook to provide a centralized environment where developers can preview UI components, inspect their behaviour, identify design and accessibility problems, and evaluate the quality of their interfaces during development.
