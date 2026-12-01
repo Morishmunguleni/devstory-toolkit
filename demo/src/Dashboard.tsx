@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import './Dashboard.css';
+import DashboardPages from './DashboardPages';
 
 const navigation = [
   { section: 'WORKSPACE', items: [
@@ -59,6 +60,7 @@ export default function Dashboard() {
               <button
                 key={item.name}
                 className={`ds-nav-item ${active === item.name ? 'active' : ''}`}
+                aria-current={active === item.name ? 'page' : undefined}
                 onClick={() => setActive(item.name)}
               >
                 <span className="ds-nav-icon">{item.icon}</span>
@@ -96,7 +98,7 @@ export default function Dashboard() {
         </header>
 
         <div className="ds-content">
-          <section className="ds-welcome">
+          {active === 'Overview' && <section className="ds-welcome">
             <div>
               <div className="ds-eyebrow">DEVELOPER WORKSPACE</div>
               <h1>{active === 'Overview' ? 'Good day, Developer' : active}</h1>
@@ -112,8 +114,10 @@ export default function Dashboard() {
             >
               {scanning ? '◌ Scanning...' : '+ Run new audit'}
             </button>
-          </section>
+          </section>}
 
+          {active === 'Overview' ? (
+            <>
           <section className="ds-project-banner">
             <div className="ds-project-symbol">D</div>
             <div className="ds-project-info">
@@ -245,6 +249,8 @@ export default function Dashboard() {
               <button onClick={()=>setActive('Journey Mapping')}><span className="quick-icon orange">⌘</span><span><strong>Journey mapping</strong><small>Explore user journeys</small></span><b>→</b></button>
             </article>
           </section>
+            </>
+          ) : <DashboardPages active={active} />}
 
           <footer className="ds-footer">
             <span>© 2026 DevStory Toolkit</span>
