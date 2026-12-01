@@ -1,0 +1,83 @@
+
+{
+  "name": "devstory-toolkit",
+  "version": "0.1.0",
+  "description": "A Storybook 10 addon for journey mapping, device previews, responsive inspection, accessibility, design-system and content audits.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/preset.js",
+  "module": "./dist/preset.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./manager": "./dist/manager.js",
+    "./preview": {
+      "types": "./dist/preview.d.ts",
+      "default": "./dist/preview.js"
+    },
+    "./preset": "./dist/preset.js",
+    "./package.json": "./package.json"
+  },
+  "bundler": {
+    "managerEntries": [
+      "src/manager.tsx"
+    ],
+    "previewEntries": [
+      "src/index.ts",
+      "src/preview.tsx"
+    ]
+  },
+  "storybook": {
+    "displayName": "DevStory Toolkit",
+    "tagline": "Map, preview and audit your UI from Storybook",
+    "icon": "https://storybook.js.org/images/logos/icon-storybook.svg",
+    "categories": [
+      "DESIGN_SYSTEMS",
+      "TESTING"
+    ],
+    "frameworks": [
+      "react"
+    ]
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack:check": "npm pack --dry-run",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "storybook": "^10.0.0"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.3"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0",
+    "storybook": "^10.0.0",
+    "jsdom": "^26.1.0"
+  }
+}

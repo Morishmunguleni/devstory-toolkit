@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+*.tgz
+.DS_Store
+node_modules/
+storybook-static/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
